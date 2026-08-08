@@ -109,4 +109,4 @@ Your story is processed in real-time and **never stored** anywhere. Each session
 
 ---
 
-*Made with intent. Powered by Claude. Felt by humans.*
+*Made with intent.*
