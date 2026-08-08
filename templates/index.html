@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeScript — Your Life, Cinematically Narrated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Film grain overlay -->
+  <div class="grain"></div>
+
+  <!-- Top letterbox bar -->
+  <div class="letterbox top"></div>
+  <div class="letterbox bottom"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">LifeScript</span>
+    </div>
+    <p class="logo-sub">Your life. Cinematic. Narrated by AI.</p>
+  </header>
+
+  <!-- Main Input Section -->
+  <main class="main-content" id="inputSection">
+    <div class="hero-text">
+      <h1 class="hero-title">What's your story<br/><em>right now?</em></h1>
+      <p class="hero-sub">Drop your chaos, your grind, your heartbreak, your ambition — raw and unfiltered. AI will turn it into the movie it deserves to be.</p>
+    </div>
+
+    <div class="input-container">
+      <div class="textarea-wrapper">
+        <textarea
+          id="storyInput"
+          placeholder="I'm in my 3rd year of college, haven't slept properly in weeks. My startup idea is failing but I can't stop. My friends think I'm obsessed. I think I'm just early..."
+          maxlength="1500"
+        ></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 1500</div>
+      </div>
+      <button class="cta-btn" id="generateBtn" onclick="generateScript()">
+        <span class="btn-text">✦ Direct My Story</span>
+        <span class="btn-loader" style="display:none">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </span>
+      </button>
+      <p class="disclaimer">Your story is never stored. This is your private screening.</p>
+    </div>
+  </main>
+
+  <!-- Script Output Section -->
+  <section class="script-output" id="scriptSection" style="display:none">
+
+    <!-- Clapperboard intro -->
+    <div class="clap-intro" id="clapIntro">
+      <div class="clap-top"></div>
+      <div class="clap-body">
+        <span id="clapGenre">Drama</span>
+      </div>
+    </div>
+
+    <!-- Movie Header -->
+    <div class="movie-header" id="movieHeader">
+      <p class="movie-rating" id="movieRating">—</p>
+      <h2 class="movie-tagline" id="movieTagline">"Your story is still being written."</h2>
+      <p class="movie-genre" id="movieGenre">Genre</p>
+      <div class="soundtrack-badge" id="soundtrackBadge">
+        <span class="music-icon">♪</span>
+        <span id="soundtrackMood">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Protagonist -->
+    <div class="script-block protagonist-block" id="protagonistBlock">
+      <div class="act-label">THE PROTAGONIST</div>
+      <p class="script-text" id="protagonistText"></p>
+    </div>
+
+    <!-- Acts -->
+    <div class="acts-container">
+      <div class="script-block act-block" id="act1Block">
+        <div class="act-label">ACT I — THE WORLD AS IT IS</div>
+        <p class="script-text screenplay-font" id="act1Text"></p>
+      </div>
+      <div class="act-divider">
+        <span>✦</span>
+      </div>
+      <div class="script-block act-block" id="act2Block">
+        <div class="act-label">ACT II — THE STORM</div>
+        <p class="script-text screenplay-font" id="act2Text"></p>
+      </div>
+      <div class="act-divider">
+        <span>✦</span>
+      </div>
+      <div class="script-block act-block climax-block" id="climaxBlock">
+        <div class="act-label">CLIMAX — THE TURNING POINT</div>
+        <p class="script-text screenplay-font" id="climaxText"></p>
+      </div>
+      <div class="act-divider">
+        <span>✦</span>
+      </div>
+      <div class="script-block act-block" id="resolutionBlock">
+        <div class="act-label">RESOLUTION — THE HORIZON</div>
+        <p class="script-text screenplay-font" id="resolutionText"></p>
+      </div>
+    </div>
+
+    <!-- Director's Note -->
+    <div class="directors-note" id="directorsNote">
+      <div class="director-label">— Director's Note</div>
+      <p id="directorNoteText"></p>
+    </div>
+
+    <!-- Emotional Arc -->
+    <div class="arc-section" id="arcSection">
+      <div class="arc-label">YOUR EMOTIONAL ARC</div>
+      <div class="arc-bar-container">
+        <div class="arc-bar" id="arcBar"></div>
+      </div>
+      <span class="arc-name" id="arcName">Ascending</span>
+    </div>
+
+    <!-- Color Palette -->
+    <div class="palette-section" id="paletteSection">
+      <div class="palette-label">CINEMATIC COLOR PALETTE OF YOUR LIFE</div>
+      <div class="palette-swatches" id="paletteSwatch"></div>
+    </div>
+
+    <!-- Reset -->
+    <div class="reset-section">
+      <button class="reset-btn" onclick="resetPage()">✦ Write A New Chapter</button>
+    </div>
+
+  </section>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
